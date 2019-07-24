@@ -5,7 +5,11 @@ To push new changes, you will need to sign into your GitHub account and fork the
 
 ## Creating a pull request
 
-After forking and cloning `Worldshifters.Open`, make your changes and create a new commit with your changes.
+After forking and cloning your forked `Worldshifters.Open` repository with `git clone https://github.com/MyGithubAccountName/Worldshifters.Open.git` or your favourite Git client, create and push your changes.
+
+### Using a Git Client (Sourcetree)
+
+Check the detailed [step-by-step](https://confluence.atlassian.com/get-started-with-sourcetree/commit-and-push-a-change-git-847359114.html) Sourcetree instructions.
 
 ### The "hard way": Git CLI 
 

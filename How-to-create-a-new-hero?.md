@@ -152,7 +152,15 @@ Let's consider Maria Theresa's second ability:
 
 ![](https://i.imgur.com/vwpU3Gi.jpg)
 
-(mariaTheresa, targetPositionInFrontline, raidActions)
+To obtain a reference on the hero targetted by the ability, we can use:
+
+```
+ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) =>
+{
+    var target = mariaTheresa.Raid.Allies.AtPosition(targetPositionInFrontline);
+    // TODO
+},
+```
 
 Note that you do not need to deal with any validation (checking whether the target exists and is alive: the core Worldshifters engine already handles all the validation checks for you).
 

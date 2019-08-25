@@ -148,6 +148,10 @@ You may also find this resource of use [How to apply status effects?](https://gi
 
 Some ability effects can't be expressed as easily as above. Thanksfully, you can define effects much more complex, be implementing the `ProcessEffects` delegate method which takes 3 parameters: the reference to caster (Maria Theresa in this case), the selected target index, and a list of raid actions (which you can see as a a render queue used to play the animations resulting from using the ability in the client browser).
 
+Let's consider Maria Theresa's second ability:
+
+![](https://i.imgur.com/vwpU3Gi.jpg)
+
 (mariaTheresa, targetPositionInFrontline, raidActions)
 
 Note that you do not need to deal with any validation (checking whether the target exists and is alive: the core Worldshifters engine already handles all the validation checks for you).

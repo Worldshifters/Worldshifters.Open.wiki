@@ -86,6 +86,8 @@ Now comes the exciting part, in which you define the effects of the hero abiliti
 
 It is best to have each ability defined separately in a separate method, as this allows to reuse the same code for a same ability but with slightly different effects (for instance, it is common to have abilities keep the same effects but have their cooldown reduced after they are upgraded).
 
+You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F).
+
 # Models and sprites
 
 Through this example, you noticed that `ModelMetadata` were never mentioned. They describe resources produced by [Adobe Animate](https://www.adobe.com/products/animate.html), which can export animations as collection of files including a Javascript file and zero or a few sprite sheets. In each exported Javascript animation, a constructor (in the same sense as constructors of C# classes) is used to instantiate the animation (whether it is a character or a visual effect when an ability is cast for instance). A different `ModelMetadata` is used for:

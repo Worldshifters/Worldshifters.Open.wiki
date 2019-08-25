@@ -145,7 +145,7 @@ UpgradedAbilities =
 
 You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 
-### Advanced effects
+### Advanced effect configuration
 
 Some ability effects can't be expressed as easily as above. Thanksfully, you can define effects much more complex, by implementing the `ProcessEffects` delegate method which takes 3 parameters: the reference to ability caster (Maria Theresa in our example), the selected target index, and a list of raid actions (which you can see as a a render queue used to play the animations resulting from using the ability in the client browser).
 

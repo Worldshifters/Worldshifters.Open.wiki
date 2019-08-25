@@ -262,3 +262,9 @@ new ImageAsset
 ```
 
 Paths should not be absolute once a character becomes an official party of the production version but relative, except during tests. To indicate that a path is relative, `ModelMetadata` and `ImageAsset` classes also have a property `IsAbsolutePath`, by default set to `false`.
+
+# Where to go next?
+
+A lot of examples are given in https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero for a wide variety of situations, some of which could have some similarities for your envisioned use cases.
+
+Keep creating!

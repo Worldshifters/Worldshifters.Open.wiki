@@ -2,6 +2,21 @@ In this tutorial, we will go through the whole process of implementing a new cha
 
 ![](https://gbf.wiki/images/thumb/7/70/Npc_zoom_3040160000_02.png/288px-Npc_zoom_3040160000_02.png)
 
+[Character identity](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#character-identity)
+
+[Static stats](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#static-stats)
+
+[Abilities](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#abilities)
+- [Passive abilities](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#abilities)
+- [Active abilities (Skills)](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#active-abilities-skills)
+  - [Offensive abilities](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#offensive-abilities) 
+  - [Advanced effect configuration](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#advanced-effect-configuration)
+  - [Abilities with casting requirements](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#abilities-with-casting-requirements)
+  - [Healing effects](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#healing-effects)
+  - [Applying status effects](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#applying-status-effects)
+  - [Event callbacks](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#event-callbacks)
+  - [Global variables](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#global-variables)
+
 # Character identity
 
 **Where to start?** 

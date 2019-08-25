@@ -130,7 +130,7 @@ new AbilityEffect
 
 The first ability of Maria Theresa is now fully defined. You can find the whole implementation of this ability [here](https://gist.github.com/Masuzu/7a77c86247f385b255f695ea8f283fa2).
 
-You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F).
+You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 
 # Models and sprites
 

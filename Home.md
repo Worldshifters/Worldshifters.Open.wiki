@@ -4,4 +4,6 @@ Worldshifters is a sandbox-like RPG experience where you can give life to charac
 
 [How to create a new hero?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F)
 
+[How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
+
 [Proposing new changes](https://github.com/Worldshifters/Worldshifters.Open/wiki/Proposing-new-changes)

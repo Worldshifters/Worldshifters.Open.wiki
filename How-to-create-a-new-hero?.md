@@ -86,6 +86,33 @@ Now comes the exciting part, in which you define the effects of the hero abiliti
 
 It is best to have each ability defined separately in a separate method, as this allows to reuse the same code for a same ability but with slightly different effects (for instance, it is common to have abilities keep the same effects but have their cooldown reduced after they are upgraded).
 
+### Offensive abilities
+
+As an example let's consider Maria Theresa's first ability:
+
+![](https://i.imgur.com/WTZvged.jpg)
+
+To implement it, let's head to the `Ability1` [default implementation](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L246) and update the `Effects` section:
+
+```
+Effects =
+{
+    new AbilityEffect
+    {
+        Type = AbilityEffect.Types.AbilityEffectType.MultihitDamage,
+        ExtraData = new MultihitDamage
+        {
+            Element = Element.Water,
+            HitNumber = 2,
+            DamageCap = 700_000,
+            DamageModifier = 3.5,
+        }.ToByteString(),
+    },
+},
+```
+
+An ability effect includes 2 things: the type of effect, `MultihitDamage` in our case, and the description of the effect, defined in the `ExtraData` part. The properties of `MultihitDamage` are self-descriptive, and the example provided above shows the minimum set of properties that you should always set when you define an effect of type `MultihitDamage`. The `DamageModifier` property defines the damage multiplier applied to your base damage for _each hit_ of the ability. What about the target you may ask? By default, there is always an implicit target when no explicit targetting is specified: the first enemy alive, or the one selected manually by a player.
+
 You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F).
 
 # Models and sprites

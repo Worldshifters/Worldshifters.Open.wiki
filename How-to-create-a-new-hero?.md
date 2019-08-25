@@ -209,7 +209,7 @@ CanCast = (mariaTheresa, targetPositionInFrontline) =>
 
 ### Healing effects
 
-The cleanse and heal effects of the _Fedelta_ ability pictured above can be simply expressed as 2 ability effects:
+The cleanse and heal effects of the _Fedelta_ ability pictured above can be simply expressed as 2 ability effects, one of which you are already familiar with after implementing Maria Theresa's first ability (see [https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#offensive-abilities](there) for a refresher):
 ```
 new AbilityEffect
 {
@@ -235,8 +235,11 @@ Note the property `OnAllPartyMembers` which is used to target all the party memb
 
 The order of the ability effects matters! So in this case the cleanse will be applied before healing.
 
-In order to have the buff effects of Devotion of Justice stack with other similar attack, defense and critical rate buff effects, we will have to create new status effects. Thanksfully this can also be expressed with ease:
+### Applying status effects
 
+In order to have the buff effects of Devotion of Justice stack with other similar attack, defense and critical rate buff effects, we will have to create new status effects instead of defining new `AbilityEffect`s of type `ApplyStatusEffect`. Thanksfully this can also be expressed with ease:
+
+More on [how to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 
 # Models and sprites
 

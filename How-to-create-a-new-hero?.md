@@ -70,7 +70,7 @@ UpgradedPassiveAbilities =
 
 The character card of Maria Theresa will display the upgrade passive ability _Aurum Sword+_ instead of _Aurum Sword_ once she reaches level 90. Note that indices (`UpgradedPassiveAbilityIndex`) start at 0.
 
-What about adding new passive effects? In this case you simply need to omit the `UpgradedPassiveAbilityIndex` field, since no existing passive effect is upgraded.
+What about adding new passive effects? In this case you simply need to set `UpgradedPassiveAbilityIndex` to `n` where `n` is the number of non upgraded passive effects of the characters. In this case, the n-th slot can be viewed as an empty passive effect being upgraded.
 
 ```
 UpgradedPassiveAbilities =
@@ -104,7 +104,7 @@ UpgradedPassiveAbilities =
 
 Now comes the exciting part, in which you define the effects of the hero abilities. Heroes can have up to 4 abilities, which are defined in the section [Abilities](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L161)
 
-It is best to have each ability defined separately in a separate method, as this allows to reuse the same code for a same ability but with slightly different effects (for instance, it is common to have abilities keep the same effects but have their cooldown reduced after they are upgraded).
+It is preferrable to have each ability defined separately in a separate method, as this allows to reuse the same code for a same ability but with slightly different effects (for instance, it is common to have abilities keep the same effects but have their cooldown reduced after they are upgraded).
 
 ### Offensive abilities
 

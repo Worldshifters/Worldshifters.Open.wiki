@@ -207,6 +207,35 @@ CanCast = (mariaTheresa, targetPositionInFrontline) =>
 },
 ```
 
+The cleanse and heal effects can be simply expressed as 2 ability effects:
+```
+new AbilityEffect
+{
+    Type = AbilityEffect.Types.AbilityEffectType.ApplyStatusEffect,
+    ExtraData = new ApplyStatusEffect
+    {
+        Id = StatusEffectLibrary.RemoveDebuff,
+        OnAllPartyMembers = true,
+    }.ToByteString(),
+    },
+    new AbilityEffect
+    {
+    Type = AbilityEffect.Types.AbilityEffectType.Healing,
+    ExtraData = new Heal
+    {
+        HealingCap = long.MaxValue,
+        OnAllPartyMembers = true,
+        HpRecovered = long.MaxValue,
+    }.ToByteString(),
+},
+```
+Note the property `OnAllPartyMembers` which is used to target all the party members still alive in the frontline.
+
+The order of the ability effects matters! So in this case the cleanse will be applied before healing.
+
+In order to have the buff effects of Devotion of Justice stack with other similar attack, defense and critical rate buff effects, we will have to create new status effects. Thanksfully this can also be expressed with ease:
+
+
 # Models and sprites
 
 Through this example, you noticed that `ModelMetadata` were never mentioned. They describe resources produced by [Adobe Animate](https://www.adobe.com/products/animate.html), which can export animations as collection of files including a Javascript file and zero or a few sprite sheets. In each exported Javascript animation, a constructor (in the same sense as constructors of C# classes) is used to instantiate the animation (whether it is a character or a visual effect when an ability is cast for instance). A different `ModelMetadata` is used for:

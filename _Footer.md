@@ -1,2 +1,1 @@
-***
 Worldshifters – Shaping your imagination

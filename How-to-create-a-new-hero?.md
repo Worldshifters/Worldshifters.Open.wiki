@@ -209,7 +209,7 @@ CanCast = (mariaTheresa, targetPositionInFrontline) =>
 
 ### Healing effects
 
-The cleanse and heal effects of the _Fedelta_ ability pictured above can be simply expressed as 2 ability effects, one of which you are already familiar with after implementing Maria Theresa's first ability (see [https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#offensive-abilities](there) for a refresher):
+The cleanse and heal effects of the _Fedelta_ ability pictured above can be simply expressed as 2 ability effects, one of which you are already familiar with after implementing Maria Theresa's first ability (see [there](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#offensive-abilities) for a refresher):
 ```
 new AbilityEffect
 {

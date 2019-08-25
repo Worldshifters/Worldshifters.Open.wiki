@@ -164,6 +164,19 @@ ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) =>
 
 Note that you do not need to deal with any validation (checking whether the target exists and is alive: the core Worldshifters engine already handles all the validation checks for you).
 
+All is left to do is iterating on each other ally who is alive and on the frontline, setting their HP and charge gauge to the same values as the selected target. This can be done as follows:
+
+```
+foreach(var hero in mariaTheresa.Raid.Allies)
+{
+    if (hero.IsAlive() && hero.PositionInFrontline< 4)
+    {
+        hero.Hp = Math.Min(hero.MaxHp, target.Hp);
+        hero.ChargeGauge = Math.Min(hero.MaxChargeGauge, target.ChargeGauge);
+    }
+}
+```
+
 We set `AbilityTargetting = AbilityTargettingType.TargetSingleAliveFrontLineMember` so that the target selection menu appears when the ability is cast.
 
 # Models and sprites

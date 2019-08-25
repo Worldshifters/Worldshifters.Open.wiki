@@ -209,7 +209,7 @@ CanCast = (mariaTheresa, targetPositionInFrontline) =>
 
 ### Healing effects
 
-The cleanse and heal effects can be simply expressed as 2 ability effects:
+The cleanse and heal effects of the _Fedelta_ ability pictured above can be simply expressed as 2 ability effects:
 ```
 new AbilityEffect
 {
@@ -219,9 +219,9 @@ new AbilityEffect
         Id = StatusEffectLibrary.RemoveDebuff,
         OnAllPartyMembers = true,
     }.ToByteString(),
-    },
-    new AbilityEffect
-    {
+},
+new AbilityEffect
+{
     Type = AbilityEffect.Types.AbilityEffectType.Healing,
     ExtraData = new Heal
     {

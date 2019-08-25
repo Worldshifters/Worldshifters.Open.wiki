@@ -207,6 +207,8 @@ CanCast = (mariaTheresa, targetPositionInFrontline) =>
 },
 ```
 
+### Healing effects
+
 The cleanse and heal effects can be simply expressed as 2 ability effects:
 ```
 new AbilityEffect

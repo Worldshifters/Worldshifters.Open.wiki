@@ -359,6 +359,6 @@ Paths should not be absolute once a character becomes an official party of the p
 
 A lot of examples are given in [Worldshifters.Open/Hero](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero) for a wide variety of situations, some of which could have some similarities for your envisioned use cases.
 
-If you are new to GitHub, you may want to check [how to submit changes](https://github.com/Worldshifters/Worldshifters.Open/wiki/Proposing-new-changes). Changes are periodically and automatically pushed to the production version of Worldshifters for tests and integrated once they are validated in actual raid conditions (we all like overpowered character but some balance has to be kept!).
+If you are new to GitHub, you may want to check [how to submit changes](https://github.com/Worldshifters/Worldshifters.Open/wiki/Proposing-new-changes). Changes are periodically and automatically pushed to the production version of Worldshifters for tests and integrated once they are validated in actual raid conditions (everyone likes overpowered characters but some balance has to be kept!).
 
 Keep creating!

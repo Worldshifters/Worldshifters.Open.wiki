@@ -17,6 +17,10 @@ In this tutorial, we will go through the whole process of implementing a new cha
   - [Event callbacks](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#event-callbacks)
   - [Global variables](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#global-variables)
 
+[Models and sprites](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#models-and-sprites)
+
+[Where to go next?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-create-a-new-hero%3F#where-to-go-next)
+
 # Character identity
 
 **Where to start?** 

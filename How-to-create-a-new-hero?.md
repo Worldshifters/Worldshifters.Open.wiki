@@ -285,6 +285,35 @@ As you can see above, some status effects types such as [FlatCriticalHitRateBoos
 
 More on [how to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 
+### Event callbacks
+
+You can listen to several raid events and take action as a result. For instance, you can trigger an ability when Maria Theresa enters the frontline from the backline, which can be expressed as follows:
+
+```
+OnEnteringFrontline = (mariaTheresa, raidActions) =>
+{
+    TheEmpressUpright().Cast(mariaTheresa, raidActions); // Ability defined in another private static method
+},
+```
+
+The list of available events on which you can hook on can be found [here](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Abstractions/Hero/Hero.cs#L74).
+
+### Global variables
+
+Each hero maintains a set of global variables persisted for all the duration of a raid. This is especially useful when you want to perform actions if some previous condition was met in a previous turn. For instance, to have Maria Theresa's _The Empress Upright_ effect triggered only once, you can set a boolean variables the first time the effect is triggered:
+```
+OnEnteringFrontline = (mariaTheresa, raidActions) =>
+{
+    if (mariaTheresa.GlobalState.ContainsKey("nonce"))
+    {
+        return;
+    }
+
+    mariaTheresa.GlobalState["nonce"] = TypedValue.FromBool(true);
+    TheEmpressUpright().Cast(mariaTheresa, raidActions);
+},
+```
+
 # Models and sprites
 
 Through this example, you noticed that `ModelMetadata` were never mentioned. They describe resources produced by [Adobe Animate](https://www.adobe.com/products/animate.html), which can export animations as collection of files including a Javascript file and zero or a few sprite sheets. In each exported Javascript animation, a constructor (in the same sense as constructors of C# classes) is used to instantiate the animation (whether it is a character or a visual effect when an ability is cast for instance). A different `ModelMetadata` is used for:

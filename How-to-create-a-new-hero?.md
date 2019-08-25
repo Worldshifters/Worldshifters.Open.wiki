@@ -265,6 +265,6 @@ Paths should not be absolute once a character becomes an official party of the p
 
 # Where to go next?
 
-A lot of examples are given in https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero for a wide variety of situations, some of which could have some similarities for your envisioned use cases.
+A lot of examples are given in [Worldshifters.Open/Hero](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero) for a wide variety of situations, some of which could have some similarities for your envisioned use cases.
 
 Keep creating!

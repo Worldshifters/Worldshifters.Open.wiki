@@ -255,7 +255,15 @@ ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) =>
         (DevotionToJusticeId + "_da_up", ModifierLibrary.FlatDoubleAttackRateBoost, 45),
         (DevotionToJusticeId + "_ta_up", ModifierLibrary.FlatTripleAttackRateBoost, 30),
         (DevotionToJusticeId + "_dmg_cap_up", ModifierLibrary.FlatDamageCapBoost, 20));
+},
+```
+In this snippet, we create several new `DevotionToJusticeId + "_xxx_up"` status effects variations, each of them characterized by the type of effect (modifier) applied (for instance, a defense boost `ModifierLibrary.FlatDefenseBoost`) and the strength of the effect, such as a 100% defense boost expressed in `(DevotionToJusticeId + "_def_up", ModifierLibrary.FlatDefenseBoost, 100)`. Status effects with the same modifier (such as `ModifierLibrary.FlatDefenseBoost`) will stack if they do not have the same ID. For instance, the status effect  `DevotionToJusticeId + "_def_up"` defined above would stack with another status effect with the ID `StatusEffectLibrary.DefenseBoostNpc`. You can create play around with different combinations and create very powerful effects.
 
+Note how `raidActions` is passed to methods `ApplyStatusEffects` and `ApplyStatusEffectsFromTemplate`: as long as you want an effect or some animation linked to an effect to be rendered in the player browser, you have to pass around the list of actions to render.
+
+We are nearly done with the implementation of the ability effects, all is left is the critical hit rate boost part granted by the _Devotion to Justice_ buff:
+
+```
     mariaTheresa.Raid.Allies.ApplyStatusEffects(
         new StatusEffectSnapshot
         {
@@ -263,19 +271,16 @@ ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) =>
             IsBuff = true,
             TurnDuration = 5,
             IsUndispellable = true,
-            Strength = 100,
+            Strength = 100, // The strength of FlatCriticalHitRateBoost effects is the percentage of chance to crit
             Modifier = ModifierLibrary.FlatCriticalHitRateBoost,
             ExtraData = new CriticalHit
             {
-                DamageMultiplier = 0.5,
+                DamageMultiplier = 0.5, // +50% damage for critical hits triggered by this effect
             }.ToByteString(),
         },
         raidActions);
-},
 ```
-In this snippet, we create several new `DevotionToJusticeId + "_xxx_up"` status effects variations, each of them characterized by the type of effect (modifier) applied (for instance, a defense boost `ModifierLibrary.FlatDefenseBoost`) and the strength of the effect, such as a 100% defense boost expressed in `(DevotionToJusticeId + "_def_up", ModifierLibrary.FlatDefenseBoost, 100)`. Status effects with the same modifier (such as `ModifierLibrary.FlatDefenseBoost`) will stack if they do not have the same ID. For instance, the status effect  `DevotionToJusticeId + "_def_up"` defined above would stack with another status effect with the ID `StatusEffectLibrary.DefenseBoostNpc`. You can create infinite combinations this way.
-
-Note how `raidActions` is passed to methods `ApplyStatusEffects` and `ApplyStatusEffectsFromTemplate`: as long as you want an effect or some animation linked to an effect to be rendered in the player browser, you have to pass around the list of actions to render.
+As you can see above, some status effects types such as [FlatCriticalHitRateBoost ](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Abstractions/ModifierLibrary.cs#L68) require additional configuration details to be provided, which is done with `ExtraData`. When it is the case, the documentation of the [status effect type](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Abstractions/ModifierLibrary.cs) or [predefined status effect ID](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Abstractions/StatusEffectLibrary.cs) will include such a mention.
 
 More on [how to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 

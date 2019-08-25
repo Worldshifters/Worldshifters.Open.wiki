@@ -70,7 +70,7 @@ UpgradedPassiveAbilities =
 
 The character card of Maria Theresa will display the upgrade passive ability _Aurum Sword+_ instead of _Aurum Sword_ once she reaches level 90. Note that indices (`UpgradedPassiveAbilityIndex`) start at 0.
 
-What about adding new passive effects? In this case you simply need to set `UpgradedPassiveAbilityIndex` to `n` where `n` is the number of non upgraded passive effects of the characters. In this case, the n-th slot can be viewed as an empty passive effect being upgraded.
+What about adding new passive effects? In this case you simply need to set `UpgradedPassiveAbilityIndex` to `n` where `n` is the number of non upgraded passive effects of the characters (the n-th slot can be viewed as an empty passive effect being upgraded). For instance, the snippet below will add a 4th passive effect:
 
 ```
 UpgradedPassiveAbilities =
@@ -95,7 +95,7 @@ UpgradedPassiveAbilities =
             Description = "20% boost to damage against Fire foes.",
         },
         RequiredLevel = 95,
-        UpgradedPassiveAbilityIndex = 0,
+        UpgradedPassiveAbilityIndex = 3,
     },
 },
 ```

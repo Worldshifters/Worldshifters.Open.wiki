@@ -251,7 +251,7 @@ new AbilityEffect
     }.ToByteString(),
 },
 ```
-Note the property `OnAllPartyMembers` which is used to target all the party members still alive in the frontline. Heal effects also have a property `HpPercentageRecovered` which is the percentage of the hero maximum HP recovered by the heal effect. Setting it to 100 would fully heal a character, unless active debuffs reducing the healed amount are active. This is why we set `HpRecovered = long.MaxValue` (using `HpPercentageRecovered = double.PositiveInfinity` would also have resulted in the same result).
+Note the property `OnAllPartyMembers` which is used to target all the party members still alive in the frontline. The reverse `OnAllEnemies` is used to target all the remaining enemies. Heal effects also have a property `HpPercentageRecovered` which is the percentage of the hero maximum HP recovered by the heal effect. Setting it to 100 would fully heal a character, unless active debuffs reducing the healed amount are active. This is why we set `HpRecovered = long.MaxValue` (using `HpPercentageRecovered = double.PositiveInfinity` would also have resulted in the same result).
 
 The order of the ability effects matters! So in this case the cleanse will be applied before healing.
 

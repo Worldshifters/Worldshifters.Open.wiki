@@ -1,0 +1,1 @@
+A lot of the heroes revolve around status effects, through which they effect the raid participants. Whether it is to enhance or curse another character, status effects come into play. There are several way to apply status effects in Worldshifters depending on your use case.

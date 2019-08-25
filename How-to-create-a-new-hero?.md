@@ -113,6 +113,23 @@ Effects =
 
 An ability effect includes 2 things: the type of effect, `MultihitDamage` in our case, and the description of the effect, defined in the `ExtraData` part. The properties of `MultihitDamage` are self-descriptive, and the example provided above shows the minimum set of properties that you should always set when you define an effect of type `MultihitDamage`. The `DamageModifier` property defines the damage multiplier applied to your base damage for _each hit_ of the ability. What about the target you may ask? By default, there is always an implicit target when no explicit targetting is specified: the first enemy alive, or the one selected manually by a player.
 
+The second part of the ability (dispelling a buff on the foe) is simply defined with another ability effect:
+```
+new AbilityEffect
+{
+    Type = AbilityEffect.Types.AbilityEffectType.ApplyStatusEffect,
+    ExtraData = new ApplyStatusEffect
+    {
+        Id = StatusEffectLibrary.Dispel,
+        BaseAccuracy = double.PositiveInfinity,
+    }.ToByteString(),
+},
+```
+
+`StatusEffectLibrary.Dispel` is a predefined effect which will remove a buff on the target hit (if applicable: some buffs are undispellable). Status effects are divided into 2 categories, buffs and debuffs. In this case, it is a debuff, so you have to provide the base accuracy of the effect as a percentage of chance of landing. In this example, we force the dispel effect to succeed all the time by setting `BaseAccuracy = double.PositiveInfinity`.
+
+The first ability of Maria Theresa is now fully defined. You can find the whole implementation of this ability [here](https://gist.github.com/Masuzu/7a77c86247f385b255f695ea8f283fa2).
+
 You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F).
 
 # Models and sprites

@@ -146,7 +146,7 @@ You may also find this resource of use [How to apply status effects?](https://gi
 
 ### Advanced effects
 
-Some ability effects can't be expressed as easily as above. Thanksfully, you can define effects much more complex, be implementing the `ProcessEffects` delegate method which takes 3 parameters: the reference to caster (Maria Theresa in this case), the selected target index, and a list of raid actions (which you can see as a a render queue used to play the animations resulting from using the ability in the client browser).
+Some ability effects can't be expressed as easily as above. Thanksfully, you can define effects much more complex, be implementing the `ProcessEffects` delegate method which takes 3 parameters: the reference to ability caster (Maria Theresa in our example), the selected target index, and a list of raid actions (which you can see as a a render queue used to play the animations resulting from using the ability in the client browser).
 
 Let's consider Maria Theresa's second ability:
 
@@ -177,7 +177,9 @@ foreach(var hero in mariaTheresa.Raid.Allies)
 }
 ```
 
-We set `AbilityTargetting = AbilityTargettingType.TargetSingleAliveFrontLineMember` so that the target selection menu appears when the ability is cast.
+Finally, we set `AbilityTargetting = AbilityTargettingType.TargetSingleAliveFrontLineMember` so that the target selection menu appears when a player casts the ability. What about abilities without any target? In this case, a value for the second parameter of the delegate method `ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) => ...` would still be provided, but it can be ignored.
+
+The whole implementation of Maria Theresa's second ability can be found [here](https://gist.github.com/Masuzu/4ca70e2fadd289222ea3aa9685564ec7).
 
 # Models and sprites
 

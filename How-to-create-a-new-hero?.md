@@ -4,7 +4,7 @@ In this tutorial, we will go through the whole process of implementing a new cha
 
 # Character identity
 
-Start from the template character code provided [here](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs).
+**Where to start?** Start by copying the template character code provided [here](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs).
 
 Each character must have a unique UUID, which you need to set [here](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L15) and implement the `NewInstance` static [method](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L17). You can use this [online UUID generator](https://www.uuidgenerator.net/) to obtain a new random UUID. Make sure that no other previously defined hero has the same ID as the one you choose.
 

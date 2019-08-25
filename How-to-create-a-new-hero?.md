@@ -128,7 +128,19 @@ new AbilityEffect
 
 `StatusEffectLibrary.Dispel` is a predefined effect which will remove a buff on the target hit (if applicable: some buffs are undispellable). Status effects are divided into 2 categories, buffs and debuffs. In this case, it is a debuff, so you have to provide the base accuracy of the effect as a percentage of chance of landing. In this example, we force the dispel effect to succeed all the time by setting `BaseAccuracy = double.PositiveInfinity`.
 
-The first ability of Maria Theresa is now fully defined. You can find the whole implementation of this ability [here](https://gist.github.com/Masuzu/7a77c86247f385b255f695ea8f283fa2).
+The first ability of Maria Theresa is now fully defined. You can find the whole implementation of this ability [here](https://gist.github.com/Masuzu/7a77c86247f385b255f695ea8f283fa2). Note how the cooldown of the ability is passed as a parameter of the method responsible for instantiating it, it comes in very handy to define the ability upgrade at level 55, without duplicating any code:
+
+```
+UpgradedAbilities =
+{
+    new AbilityUpgrade
+    {
+        RequiredLevel = 55,
+        Ability = Abraxas(cooldown: 5),
+        UpgradedAbilityIndex = 0,
+    },
+},
+```
 
 You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 

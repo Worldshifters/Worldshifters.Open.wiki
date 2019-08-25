@@ -239,6 +239,44 @@ The order of the ability effects matters! So in this case the cleanse will be ap
 
 In order to have the buff effects of Devotion of Justice stack with other similar attack, defense and critical rate buff effects, we will have to create new status effects instead of defining new `AbilityEffect`s of type `ApplyStatusEffect`. Thanksfully this can also be expressed with ease:
 
+```
+ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) =>
+{
+    mariaTheresa.Raid.Allies.ApplyStatusEffectsFromTemplate(
+        new StatusEffectSnapshot
+        {
+            IsBuff = true,
+            TurnDuration = 5,
+            IsUndispellable = true,
+        },
+        raidActions,
+        (DevotionToJusticeId, ModifierLibrary.None, 0),
+        (DevotionToJusticeId + "_def_up", ModifierLibrary.FlatDefenseBoost, 100),
+        (DevotionToJusticeId + "_da_up", ModifierLibrary.FlatDoubleAttackRateBoost, 45),
+        (DevotionToJusticeId + "_ta_up", ModifierLibrary.FlatTripleAttackRateBoost, 30),
+        (DevotionToJusticeId + "_dmg_cap_up", ModifierLibrary.FlatDamageCapBoost, 20));
+
+    mariaTheresa.Raid.Allies.ApplyStatusEffects(
+        new StatusEffectSnapshot
+        {
+            Id = DevotionToJusticeId + "_crit_rate_up",
+            IsBuff = true,
+            TurnDuration = 5,
+            IsUndispellable = true,
+            Strength = 100,
+            Modifier = ModifierLibrary.FlatCriticalHitRateBoost,
+            ExtraData = new CriticalHit
+            {
+                DamageMultiplier = 0.5,
+            }.ToByteString(),
+        },
+        raidActions);
+},
+```
+In this snippet, we create several new `DevotionToJusticeId + "_xxx_up"` status effects variations, each of them characterized by the type of effect (modifier) applied (for instance, a defense boost `ModifierLibrary.FlatDefenseBoost`) and the strength of the effect, such as a 100% defense boost expressed in `(DevotionToJusticeId + "_def_up", ModifierLibrary.FlatDefenseBoost, 100)`. Status effects with the same modifier (such as `ModifierLibrary.FlatDefenseBoost`) will stack if they do not have the same ID. For instance, the status effect  `DevotionToJusticeId + "_def_up"` defined above would stack with another status effect with the ID `StatusEffectLibrary.DefenseBoostNpc`. You can create infinite combinations this way.
+
+Note how `raidActions` is passed to methods `ApplyStatusEffects` and `ApplyStatusEffectsFromTemplate`: as long as you want an effect or some animation linked to an effect to be rendered in the player browser, you have to pass around the list of actions to render.
+
 More on [how to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 
 # Models and sprites

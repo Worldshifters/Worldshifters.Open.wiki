@@ -144,6 +144,16 @@ UpgradedAbilities =
 
 You may also find this resource of use [How to apply status effects?](https://github.com/Worldshifters/Worldshifters.Open/wiki/How-to-apply-status-effects%3F)
 
+### Advanced effects
+
+Some ability effects can't be expressed as easily as above. Thanksfully, you can define effects much more complex, be implementing the `ProcessEffects` delegate method which takes 3 parameters: the reference to caster (Maria Theresa in this case), the selected target index, and a list of raid actions (which you can see as a a render queue used to play the animations resulting from using the ability in the client browser).
+
+(mariaTheresa, targetPositionInFrontline, raidActions)
+
+Note that you do not need to deal with any validation (checking whether the target exists and is alive: the core Worldshifters engine already handles all the validation checks for you).
+
+We set `AbilityTargetting = AbilityTargettingType.TargetSingleAliveFrontLineMember` so that the target selection menu appears when the ability is cast.
+
 # Models and sprites
 
 Through this example, you noticed that `ModelMetadata` were never mentioned. They describe resources produced by [Adobe Animate](https://www.adobe.com/products/animate.html), which can export animations as collection of files including a Javascript file and zero or a few sprite sheets. In each exported Javascript animation, a constructor (in the same sense as constructors of C# classes) is used to instantiate the animation (whether it is a character or a visual effect when an ability is cast for instance). A different `ModelMetadata` is used for:

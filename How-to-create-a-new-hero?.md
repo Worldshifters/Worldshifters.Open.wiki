@@ -177,7 +177,9 @@ foreach(var hero in mariaTheresa.Raid.Allies)
 }
 ```
 
-Finally, we set `AbilityTargetting = AbilityTargettingType.TargetSingleAliveFrontLineMember` so that the target selection menu appears when a player casts the ability. What about abilities without any target? In this case, a value for the second parameter of the delegate method `ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) => ...` would still be provided, but it can be ignored.
+Finally, we set `AbilityTargetting = AbilityTargettingType.TargetSingleAliveFrontLineMember` so that the target selection menu appears when a player casts the ability. 
+
+What about abilities without any explicit target? In this case, the value for the second parameter of the delegate method `ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) => ...` is the position of the enemy currently selected (positions are counted starting from 0: the first enemy will be at position '0' and the 3rd one at position '2').
 
 The whole implementation of Maria Theresa's second ability can be found [here](https://gist.github.com/Masuzu/4ca70e2fadd289222ea3aa9685564ec7).
 

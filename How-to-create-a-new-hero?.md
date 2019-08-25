@@ -79,3 +79,31 @@ UpgradedPassiveAbilities =
     },
 },
 ```
+
+## Active Abilities (Skills)
+
+Now comes the exciting part, in which you define the effects of the hero abilities. Heroes can have up to 4 abilities, which are defined in the section [Abilities](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L161)
+
+It is best to have each ability defined separately in a separate method, as this allows to reuse the same code for a same ability but with slightly different effects (for instance, it is common to have abilities keep the same effects but have their cooldown reduced after they are upgraded).
+
+# Models and sprites
+
+Through this example, you noticed that `ModelMetadata` were never mentioned. They describe resources produced by [Adobe Animate](https://www.adobe.com/products/animate.html), which can export animations as collection of files including a Javascript file and zero or a few sprite sheets. In each exported Javascript animation, a constructor (in the same sense as constructors of C# classes) is used to instantiate the animation (whether it is a character or a visual effect when an ability is cast for instance). A different `ModelMetadata` is used for:
+- the hero itself
+- the one-for on-hit effect
+- the special attack animation
+- abilities (skills)
+
+To sum up, to define an animation for a hero, skill:
+- Javascript path, required. [Example](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L254).
+- Name of the constructor, required. [Example](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L255).
+- 0 or more sprite sheets, defined by the `ImageAssets` field. [Example](https://github.com/Worldshifters/Worldshifters.Open/blob/master/Worldshifters.Open/Hero/Template.cs#L256). Each `ImageAsset` includes a path and a `Name` which is used in the aforementioned Javascript to reference that image. Unless you change the output names of the files exported by Adobe Animate, `Name` should be the file in your `Path` but without its extension. See for instance:
+```
+new ImageAsset
+{
+    Name = "ab_all_3040038000_02",
+    Path = "npc/25a06a88-ac5a-45eb-9d1c-ca007f4ad82f/abilities/0/ab_all_3040038000_02.png",
+},
+```
+
+Paths should not be absolute once a character becomes an official party of the production version but relative, except during tests. To indicate that a path is relative, `ModelMetadata` and `ImageAsset` classes also have a property `IsAbsolutePath`, by default set to `false`.

@@ -146,7 +146,7 @@ You may also find this resource of use [How to apply status effects?](https://gi
 
 ### Advanced effects
 
-Some ability effects can't be expressed as easily as above. Thanksfully, you can define effects much more complex, be implementing the `ProcessEffects` delegate method which takes 3 parameters: the reference to ability caster (Maria Theresa in our example), the selected target index, and a list of raid actions (which you can see as a a render queue used to play the animations resulting from using the ability in the client browser).
+Some ability effects can't be expressed as easily as above. Thanksfully, you can define effects much more complex, by implementing the `ProcessEffects` delegate method which takes 3 parameters: the reference to ability caster (Maria Theresa in our example), the selected target index, and a list of raid actions (which you can see as a a render queue used to play the animations resulting from using the ability in the client browser).
 
 Let's consider Maria Theresa's second ability:
 
@@ -182,6 +182,30 @@ Finally, we set `AbilityTargetting = AbilityTargettingType.TargetSingleAliveFron
 What about abilities without any explicit target? In this case, the value for the second parameter of the delegate method `ProcessEffects = (mariaTheresa, targetPositionInFrontline, raidActions) => ...` is the position of the enemy currently selected (positions are counted starting from 0: the first enemy will be at position '0' and the 3rd one at position '2').
 
 The whole implementation of Maria Theresa's second ability can be found [here](https://gist.github.com/Masuzu/4ca70e2fadd289222ea3aa9685564ec7).
+
+### Abilities with casting requirements
+
+Sometimes, some abilities require some specific conditions to be met to be cast. You can define such conditions checks by implementing the `CanCast` delegate method which takes 2 parameters – the reference to ability caster and the selected target index, and which returns a pair (boolean equals to `true` if the ability can be cast, optional string with details as to why the ability can't be cast otherwise).
+
+Maria Theresa's 3rd abilities is a perfect example of such a case:
+
+![](https://i.imgur.com/6w1Hzoq.jpg)
+
+This ability requires all the party members (in the frontline) to have at less than 25% HP left, which can be expressed as follows:
+```
+CanCast = (mariaTheresa, targetPositionInFrontline) =>
+{
+    foreach (var hero in mariaTheresa.Raid.Allies)
+    {
+        if (hero.IsAlive() && hero.PositionInFrontline< 4 && hero.HpPercentage >= 25)
+        {
+            return (false, "All allies must be in critical condition.");
+        }
+    }
+
+    return (true, string.Empty);
+},
+```
 
 # Models and sprites
 

@@ -12,4 +12,4 @@ Help yourself to the wiki resources to take part in the journey.
 
 [Proposing new changes](https://github.com/Worldshifters/Worldshifters.Open/wiki/Proposing-new-changes)
 
-You can obtain templates of existing character using the [Assets Extractor](https://assets-crawler.worldshifters.co/) tool.
+You can obtain templates of existing character using the [Assets Extractor](http://assets-crawler.worldshifters.co/) tool.

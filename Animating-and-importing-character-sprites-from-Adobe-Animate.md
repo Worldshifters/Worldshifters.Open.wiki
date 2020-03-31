@@ -1,4 +1,4 @@
-All the character sprites have to be created through [Adobe Animate](https://www.adobe.com/products/animate.html), and published from Adobe Animate as a [HTML5 Canvas document](https://helpx.adobe.com/uk/animate/using/creating-publishing-html5-canvas-document.html).
+All the character sprites have to be created through [Adobe Animate](https://www.adobe.com/products/animate.html), and published from Adobe Animate as a [HTML5 Canvas document](https://helpx.adobe.com/uk/animate/using/creating-publishing-html5-canvas-document.html). The published output should include a `.js` file and one or several sprite sheet (image) files (in some special cases when the animation only includes action script code, no sprite sheets may be generated).
 
 The canvas size to edit character should be set to 640 (width) x 648 (height). The center of mass of the character is located at position (0, 0).
 
@@ -16,3 +16,9 @@ Some frame labels have to be named specifically for the proper character animati
 
 Special attack sprites and ability sprites should be defined separately.
 Special attacks can render several smaller hits. Special attack sprites must call the action script method `mDamage(<hit number>)` with <hit number> from `0` to `n - 1` where `n` is the total number of hits performed during the character special attack so that each hit is rendered properly.
+
+Predefined action script functions:
+- `showHUD`: show the raid UI
+- `hideHUD`: hide the raid UI
+- `mChangeMotion`: jump to another animation frame label. Takes as parameter a string which is the name of animation frame label to jump to.
+- `mAnimShake(notUsed: string, duration: string, strength: string)`: shakes the screen

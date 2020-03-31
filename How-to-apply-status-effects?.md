@@ -10,11 +10,14 @@ Status effects with the same `Id` override each other with the following rules:
 - if the status effect is stackable (it has its `IsStackable` field), then its strength will increase based on any existing effect with the same ID, up to `StackingCap`. Note that the `StackingCap` can either be negative too, for instance when applying a stackable defense down debuff. The duration of the new resulting status effect is the longest remaining duration between the existing and new effect.
 - otherwise, the status effect with the strongest `Strength` value is kept. If an existing effect with the same `Id` and same `Strength` was already present, then the one with the longest remaining duration will be applied.
 
-Status effects which are turn based should have `TurnDuration` set to a strictly positive value. Time based status effects should do the same but with their `RemainingDurationInSeconds` field. A `TurnDuration` of 1 means that the status effect will end after the end of the turn (once the affected character finishes attacking).
-Status effects can be persisted beyond death and remain when the character will be resurrected for instance, by setting the field `IsPassive` or `IsUsedInternally` to `true`, as long as its remaining duration is greater than 0.
-Status effects with `IsUsedInternally` are not rendered on the client side (the player) but are still applied and used in calculations internally.
+Status effects which are turn based should have `TurnDuration` set to a strictly positive value. Time based status effects should do the same but with their `RemainingDurationInSeconds` field. A `TurnDuration` of 1 means that the status effect will end after the end of the turn (once the affected character finishes attacking). As a result, status effects applied during attacks need to have `TurnDuration > 1` if you want them to still remain active the following turn.
 
-Applying status effects with the same ID but different duration units (turn count versus duration in seconds) results in undefined behaviour.
+Status effects can be persisted beyond death and remain when the character will be resurrected for instance, by setting the field `IsPassive` or `IsUsedInternally` to `true`, as long as its remaining duration is greater than 0.
+Status effects with `IsUsedInternally` are not rendered on the client side (the player) but are still applied and used in calculations internally. All status effects qualified as debuffs (their field `IsDebuff` will be set to true _after_ they are applied) can be dispelled, unless you set their `IsUndispellable` to true.
+
+Applying status effects with the same `Id` but different duration units (turn count versus duration in seconds) results in undefined behaviour.
+
+Status effects are visible to each raid participant, unless you set the field `IsLocal` to true. In this case, the effect will only apply to your party and won't have any effect for the other raid participants!
 
 It is also possible to ignore those status effect rules and override any existing status effect with the same `Id` as the one to apply as follows:
 ```
@@ -27,4 +30,34 @@ myHero.ApplyStatusEffect(
     },
     overrideExistingEffects: true,
     raidActions: raidActions); // Pass raidActions as parameter if you want the "apply status effect to hero" animation to be played
+```
+
+Status effects with `Id` values taken in `StatusEffectLibrary` have predefined effects, but offer a limited set of combinations. As mentioned earlier, status effects override each other if they have the same `Id`.  Examples of similar effects include `StatusEffectLibrary.DefenseDownNpc` and `StatusEffectLibrary.DefenseDownSummon` for instance, but what if you wanted to have a defense down status effect stacking with those 2? It is also possible to define custom status effects with a custom `Id`, by using the `Modifier` field. The `Modifier` of a status effect defines the category of the effect. Possible values are listed in `ModifierLibrary`, with additional details for each. For example, to create a new custom "30% defense down" effect, you could code it as:
+```
+myHero.ApplyStatusEffect(
+    new StatusEffectSnapshot
+    {
+        Id = "my_hero/custom_def_down",
+        Strength = -30,
+        Modifier = ModifierLibrary.FlatDefenseBoost,
+        TurnDuration = 10,
+    },
+    raidActions: raidActions); // Pass raidActions as parameter if you want the "apply status effect to hero" animation to be played
+```
+
+As some status effects are characterized by additional parameters specific to them, you may have to initialize the `ExtraData` field of these effects. Such cases are detailed by the `StatusEffectLibrary` id or `ModifierLibrary` modifier used. For instance, critical hit effects require the additional damage multiplier to be provided separately:
+```
+// 100% chance to deal 20% additional damage
+myHero.ApplyStatusEffect(new StatusEffectSnapshot
+{
+    Id = "my_hero/custom_crit_effect",
+    Modifier = ModifierLibrary.FlatCriticalHitRateBoost,
+    IsUndispellable = true,
+    TurnDuration = 1,
+    Strength = 100,
+    ExtraData = new CriticalHit
+    {
+        DamageMultiplier = 0.2,
+        }.ToByteString(),
+    });
 ```

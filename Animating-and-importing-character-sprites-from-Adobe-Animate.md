@@ -1,5 +1,7 @@
 All the character sprites have to be created through [Adobe Animate](https://www.adobe.com/products/animate.html), and published from Adobe Animate as a [HTML5 Canvas document](https://helpx.adobe.com/uk/animate/using/creating-publishing-html5-canvas-document.html).
 
+The canvas size to edit character should be set to 640 (width) x 648 (height). The center of mass of the character is located at position (0, 0).
+
 Some frame labels have to be named specifically for the proper character animation to be played when:
 - the character performs a single-hit normal attack: animation label `attack`
 - the character performs a double-hit normal attack: animation label `double`

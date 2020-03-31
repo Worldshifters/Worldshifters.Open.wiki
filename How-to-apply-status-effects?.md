@@ -4,7 +4,14 @@ A lot of the heroes revolve around status effects, through which they effect the
 
 Status effects are divided into 2 categories, buffs and debuffs. Buffs have to set the property `IsBuff = true` and debuffs have to set the property `BaseAccuracy = <some positive value>`. The `BaseAccuracy` is the base percentage of chance to land a debuff.
 
-A status effect (defined via the class `StatusEffectSnapshot`) can be applied as follows:
+Status effects are defined via the class `StatusEffectSnapshot` and can be applied on a character (either an ally or enemy) as follows:
+
+character.ApplyStatusEffect(new StatusEffectSnapshot
+    {
+        Id = StatusEffectLibrary.Dodge,
+        Strength = 2, // Dodge any damage or debuff for 2 turns: the stacks are not consumed if no damage or debuff is received during a turn. Refer to the documentation of each predefined status effect StatusEffectLibrary for more details
+        TurnDuration = 3, // The effect will fade away at the end of the 3rd turn (the turn in which the effect was applied counts for 1 turn)
+    });
 
 # Overriding rules
 
@@ -70,7 +77,7 @@ myHero.ApplyStatusEffect(new StatusEffectSnapshot
     });
 ```
 
-# Apply multiple effects
+# Applying multiple effects
 
 In some cases, you may want to apply multiple status effects sharing similar characteristics, using a "template" status effect. You can do so as follows:
 

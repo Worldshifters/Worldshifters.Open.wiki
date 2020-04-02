@@ -1,5 +1,7 @@
 All the character sprites have to be created through [Adobe Animate](https://www.adobe.com/products/animate.html), and published from Adobe Animate as a [HTML5 Canvas document](https://helpx.adobe.com/uk/animate/using/creating-publishing-html5-canvas-document.html). The published output should include a `.js` file and one or several sprite sheet (image) files (in some special cases when the animation only includes action script code, no sprite sheets may be generated).
 
+Published assets from Adobe Animate CC 2015 to Adobe Animate CC 2019 are supported.
+
 The canvas size to edit character should be set to 640 (width) x 648 (height). The center of mass of the character is located at position (0, 0).
 
 # Frame label naming

@@ -2,6 +2,8 @@ All the character sprites have to be created through [Adobe Animate](https://www
 
 The canvas size to edit character should be set to 640 (width) x 648 (height). The center of mass of the character is located at position (0, 0).
 
+# Frame label naming
+
 Some frame labels have to be named specifically for the proper character animation to be played when:
 - the character performs a single-hit normal attack: animation label `attack`
 - the character performs a double-hit normal attack: animation label `double`
@@ -17,7 +19,14 @@ Some frame labels have to be named specifically for the proper character animati
 Special attack sprites and ability sprites should be defined separately.
 Special attacks can render several smaller hits. Special attack sprites must call the action script method `mDamage(<hit number>)` with <hit number> from `0` to `n - 1` where `n` is the total number of hits performed during the character special attack so that each hit is rendered properly.
 
-Predefined action script functions:
+# Publish Adobe Animate characters
+
+(Creative Cloud version)
+
+
+
+# Predefined action script functions
+
 - `showHUD`: show the raid UI
 - `hideHUD`: hide the raid UI
 - `mChangeMotion`: jump to another animation frame label. Takes as parameter a string which is the name of animation frame label to jump to.

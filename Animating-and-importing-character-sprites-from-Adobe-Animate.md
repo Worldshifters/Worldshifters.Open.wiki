@@ -21,7 +21,7 @@ Special attacks can render several smaller hits. Special attack sprites must cal
 
 # Publish Adobe Animate characters
 
-(Creative Cloud version)
+(Creative Cloud CC 2019)
 
 
 
